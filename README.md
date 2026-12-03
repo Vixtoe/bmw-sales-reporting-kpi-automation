@@ -107,7 +107,7 @@ The pipeline and the workflow use the same definitions, so their totals should m
 | Total batch revenue | $19,012,242,534,459 |
 | Highest-revenue Region + Year | Europe 2022 ($235,580,072,926) |
 | Lowest-revenue Region + Year | North America 2012 ($180,204,716,918) |
-| Highest average listed price | North America 2015 ($77,465.06) |
+| Highest average price (Region + Year) | North America 2015 ($77,465.06) |
 
 To check the total yourself:
 
@@ -124,7 +124,7 @@ python3 -c "import pandas as pd; df = pd.read_csv('bmw_digital_sales_2010_2024.c
 4. Optional: open `BMW_Global_Sales_Executive_Dashboard.pbix` in Power BI Desktop and refresh it from the processed CSV.
 
 **Workflow**
-1. In Google Sheets, create a data tab with these columns: `Vehicle_Model`, `Year`, `Region`, `Price_USD`, `Sales_Volume`, and `Total_Revenue`. Load the processed CSV into it.
+1. In Google Sheets, create a data tab named `bmw_digital_sales_2010_2024.csv`, which is the name the workflow's Sheet node expects. Give it these columns: `Vehicle_Model`, `Year`, `Region`, `Price_USD`, `Sales_Volume`, and `Total_Revenue`. Load the processed CSV into it. The file also contains other columns, such as `Fuel_Type` and `Color`, which the workflow ignores.
 2. Create a second spreadsheet named "BMW Weekly Sales Log" with a tab named `Log`.
 3. In n8n, choose **Import from File** and select the workflow JSON in this repo.
 4. Reconnect the Google Sheets, OpenAI, and Gmail credentials, and select your own spreadsheets and recipient address in the nodes.
