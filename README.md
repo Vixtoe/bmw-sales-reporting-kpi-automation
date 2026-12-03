@@ -15,18 +15,23 @@ An end-to-end sales reporting project on a 50,000-record BMW sales dataset (2010
 
 > **Note:** The dataset appears synthetic, with near-uniform distributions across regions, models, and price ranges. Results describe this file, not BMW's actual sales.
 
+![BMW Power BI dashboard](dashboard_preview.png)
+
 ## Repository structure
 
 ```
 .
 ├── README.md
-├── pipeline/            # process_bmw.py: cleans data, adds Total_Revenue, writes the processed CSV
-├── dashboard/           # Power BI file and dashboard_preview.png
-├── n8n/                 # workflow/bmw_sales_kpi_report.json (credentials removed), report_preview.png, weekly_summary_sample.html
-└── data/                # sample rows only, not the full dataset
+├── process_bmw.py
+├── bmw_digital_sales_2010_2024.csv
+├── BMW_Global_Sales_Executive_Dashboard.pbix
+├── dashboard_preview.png
+├── report_preview.png
+├── weekly_summary_sample.html
+└── LICENSE
 ```
 
-[VERIFY: match these paths to the actual repo before publishing.]
+[VERIFY: confirm the n8n workflow JSON is in the repo under the name used in the Setup steps.]
 
 ## Data
 
@@ -47,7 +52,7 @@ Both the pipeline and the workflow use these definitions. Do not change one with
 
 ## Part 1: Pandas pipeline and Power BI dashboard
 
-`process_bmw.py` adds `Total_Revenue`, renames `Model` to `Vehicle_Model`, and writes `data/bmw_digital_sales_2010_2024.csv`.
+`process_bmw.py` adds `Total_Revenue`, renames `Model` to `Vehicle_Model`, and writes `bmw_digital_sales_2010_2024.csv`.
 
 The dashboard answers four questions:
 
@@ -88,7 +93,9 @@ Parse & Fallback → Google Sheets Log (History tab, one row per run)
 - **Schema check with fallback.** If the LLM response isn't valid JSON or doesn't match the expected structure, the email still goes out with the KPI table and an "insufficient data" message.
 - **Separate log tab.** Run summaries go to History, so they can't be read back in as sales records.
 
-**Sample output:** [`weekly_summary_sample.html`](n8n/weekly_summary_sample.html) is the email body from a test run on the full dataset. [View the rendered report](https://htmlpreview.github.io/?https://github.com/Vixtoe/bmw-sales-n8n-kpi-report/blob/main/weekly_summary_sample.html).
+**Sample output:** [`weekly_summary_sample.html`](weekly_summary_sample.html) is the email body from a test run on the full dataset. [View the rendered report](https://htmlpreview.github.io/?https://github.com/Vixtoe/bmw/blob/main/weekly_summary_sample.html).
+
+![Weekly BMW sales KPI report](report_preview.png)
 
 The report contains the date range, total batch revenue, rejected row count, three insights each traced to one Region + Year row, a recommended action, and the full KPI table (6 regions × 15 years = 90 rows).
 
@@ -96,7 +103,7 @@ The report contains the date range, total batch revenue, rejected row count, thr
 
 The pipeline and the workflow should produce the same totals. To check:
 
-1. Run `python pipeline/process_bmw.py`.
+1. Run `python process_bmw.py`.
 2. Sum `Total_Revenue` in the processed CSV.
 3. Compare the result with the total batch revenue in the email report.
 
@@ -112,12 +119,12 @@ Expected reference values from the workflow run:
 
 **Pipeline**
 1. `pip install pandas`
-2. `python pipeline/process_bmw.py`
-3. Optional: open the .pbix in Power BI Desktop. It may reflect an earlier data load, so refresh it from the processed CSV first. [VERIFY: refresh the .pbix and republish the dashboard.]
+2. `python process_bmw.py`
+3. Optional: open `BMW_Global_Sales_Executive_Dashboard.pbix` in Power BI Desktop. It may reflect an earlier data load, so refresh it from the processed CSV first. [VERIFY: refresh the .pbix and republish the dashboard.]
 
 **Workflow**
 1. Google Sheets: create a `Sheet1` data tab with `Model`, `Year`, `Region`, `Price_USD`, `Sales_Volume`, and `Revenue` [VERIFY: match the column name used in the pipeline]. Create a `History` tab.
-2. In n8n, choose **Import from File** and select `n8n/workflow/bmw_sales_kpi_report.json`.
+2. In n8n, choose **Import from File** and select the workflow JSON from this repo [VERIFY: confirm the file name].
 3. Connect Google Sheets, OpenAI, and Gmail. Replace `YOUR_SHEET_ID` and `you@example.com`.
 4. Run manually, then check that the email total matches the sum of the KPI table's revenue column.
 5. Set the Schedule Trigger interval as needed. The workflow has been tested with manual runs only.
