@@ -15,9 +15,9 @@ An end-to-end sales reporting project on a 50,000-record BMW sales dataset (2010
 
 > **Note:** The dataset appears synthetic, with near-uniform distributions across regions, models, fuel types, and price ranges. Results describe this file and demonstrate BI and automation design rather than BMW's actual financial performance.
 
-![BMW Power BI Overview Dashboard](dashboard_preview.png)
+![BMW Power BI Overview Dashboard](screenshots/dashboard_preview.png)
 
-![How to Read This Report: User & Data Literacy Guide](report_guide_preview.png)
+![How to Read This Report: User & Data Literacy Guide](screensshots/report_guide_preview.png)
 
 ## The business question
 
