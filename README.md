@@ -108,7 +108,7 @@ Parse & Fallback → Google Sheets Log (separate "BMW Weekly Sales Log" spreadsh
 
 **Sample output:** [`weekly_summary_sample.html`](weekly_summary_sample.html) is the email body from a test run on the full dataset. [View the rendered report](https://htmlpreview.github.io/?https://github.com/Vixtoe/bmw-sales-reporting-kpi-automation/blob/main/weekly_summary_sample.html).
 
-![Weekly BMW sales KPI report](report_preview.png)
+![Weekly BMW sales KPI report](screenshots/report_preview.png)
 
 The report contains the date range, total batch revenue, rejected row count, three highlights each traced to one Region + Year row, a recommended action, and the full KPI table (6 regions × 15 years = 90 rows).
 The test run shown in the screenshot had no rejected rows, so the validation step is shown in the workflow design rather than in this output sample.
