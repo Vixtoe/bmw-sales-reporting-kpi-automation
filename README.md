@@ -36,9 +36,10 @@ Non-technical stakeholders need a clear view of regional and model sales perform
 ├── process_bmw.py
 ├── bmw_digital_sales_2010_2024.csv            # processed output
 ├── BMW_Global_Sales_Executive_Dashboard.pbix
-├── dashboard_preview.png                      # Power BI Page 1 (Overview)
-├── report_guide_preview.png                   # Power BI Page 2 (How to Read This Report)
-├── report_preview.png                         # Rendered weekly HTML email report
+├── screenshots/
+│   ├── dashboard_preview.png                  # Power BI Page 1 (Overview)
+│   ├── report_guide_preview.png               # Power BI Page 2 (How to Read This Report)
+│   └── report_preview.png                     # Rendered weekly HTML email report
 ├── weekly_summary_sample.html
 ├── LICENSE
 └── BMW Sales Analytics & AI Automation.json   # n8n workflow
@@ -111,6 +112,7 @@ Parse & Fallback → Google Sheets Log (separate "BMW Weekly Sales Log" spreadsh
 ![Weekly BMW sales KPI report](screenshots/report_preview.png)
 
 The report contains the date range, total batch revenue, rejected row count, three highlights each traced to one Region + Year row, a recommended action, and the full KPI table (6 regions × 15 years = 90 rows).
+
 The test run shown in the screenshot had no rejected rows, so the validation step is shown in the workflow design rather than in this output sample.
 
 ## Reconciliation check
