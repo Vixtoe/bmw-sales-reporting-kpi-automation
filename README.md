@@ -17,7 +17,7 @@ An end-to-end sales reporting project on a 50,000-record BMW sales dataset (2010
 
 ![BMW Power BI Overview Dashboard](screenshots/dashboard_preview.png)
 
-![How to Read This Report: User & Data Literacy Guide](screensshots/report_guide_preview.png)
+![How to Read This Report: User & Data Literacy Guide](screenshots/report_guide_preview.png)
 
 ## The business question
 
