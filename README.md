@@ -46,6 +46,8 @@ Non-technical stakeholders need a clear view of regional and model sales perform
 
 The raw source file, `BMW sales data (2010-2024).csv`, is not included. Download it as described in [Setup](#setup).
 
+**View the dashboard:** Open `BMW_Global_Sales_Executive_Dashboard.pbix` in Power BI Desktop (free). The screenshots above show the same pages.
+
 ## Data
 
 **Source:** Youssef Kandil, [BMW Sales 2010–2024 on Kaggle](https://www.kaggle.com/datasets/y0ussefkandil/bmw-sales2010-2024), CC0 (public domain). 50,000 records.
@@ -109,6 +111,7 @@ Parse & Fallback → Google Sheets Log (separate "BMW Weekly Sales Log" spreadsh
 ![Weekly BMW sales KPI report](report_preview.png)
 
 The report contains the date range, total batch revenue, rejected row count, three highlights each traced to one Region + Year row, a recommended action, and the full KPI table (6 regions × 15 years = 90 rows).
+The test run shown in the screenshot had no rejected rows, so the validation step is shown in the workflow design rather than in this output sample.
 
 ## Reconciliation check
 
@@ -160,6 +163,10 @@ python3 -c "import pandas as pd; df = pd.read_csv('bmw_digital_sales_2010_2024.c
 - Targets-versus-actuals page
 - Row-level security by region
 - Revenue-weighted average price
+
+## Author
+
+Chanoudom Tann · [LinkedIn](https://www.linkedin.com/in/chanoudom-tann-bb4504210) · tannchanoudom@gmail.com
 
 ## License
 
